@@ -3,20 +3,123 @@
 @import '@fontsource/inter/600.css';
 @import '@fontsource/inter/700.css';
 @import '@fontsource/inter/800.css';
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-heading: 'Inter', system-ui, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* EMI brand ramp (Clearance Blue / Ink Navy Brand / Briefing Mist) */
+  --color-brand-50: #f0f5fc;
+  --color-brand-100: #eaf0fa;
+  --color-brand-200: #ceddee;
+  --color-brand-400: #4c93ef;
+  --color-brand-600: #1466d6;
+  --color-brand-700: #125bbd;
+  --color-brand-900: #0e4ea8;
+
+  --color-ink-900: #131a21;
+  --color-ink-800: #1b242c;
+  --color-ink-700: #232e38;
+
+  --color-muted-600: #5a6672;
+  --color-muted-400: #8a97a4;
+
+  --color-surface: #eceff3;
+  --color-surface-soft: #eff3f7;
+  --color-surface-page: #f7f9fb;
+
+  --color-line: #dde2e8;
+  --color-success: #17a673;
+  --color-amber: #e7a614;
+  --color-danger: #e5484d;
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: 1rem;
+  --radius-3xl: 1.5rem;
+  --radius-4xl: 1.75rem;
+
+  --shadow-card: 0 1px 3px rgba(19, 26, 33, 0.06), 0 8px 24px rgba(19, 26, 33, 0.06);
+  --shadow-lift: 0 12px 40px rgba(14, 78, 168, 0.14);
+
+  --max-width-content: 1200px;
+
+  --animate-fade-up: fade-up 0.6s ease-out both;
+
+  @keyframes fade-up {
+    0% {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
 
 @layer base {
+  :root {
+    /* Briefing Room — EMI semantic theme mapped onto shadcn tokens */
+    --background: #f7f9fb;
+    --foreground: #131a21;
+    --card: #ffffff;
+    --card-foreground: #131a21;
+    --popover: #ffffff;
+    --popover-foreground: #131a21;
+    --primary: #1466d6;
+    --primary-foreground: #ffffff;
+    --secondary: #eff3f7;
+    --secondary-foreground: #1b242c;
+    --muted: #eceff3;
+    --muted-foreground: #5a6672;
+    --accent: #eaf0fa;
+    --accent-foreground: #125bbd;
+    --destructive: #e5484d;
+    --border: #dde2e8;
+    --input: #dde2e8;
+    --ring: #4c93ef;
+    --radius: 0.75rem;
+  }
+
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem; /* offset for the sticky header on anchor jumps */
+    scroll-padding-top: 5rem;
   }
 
   body {
-    @apply bg-surface-page text-ink-900 font-sans antialiased;
+    @apply bg-background font-sans text-foreground antialiased;
     text-rendering: optimizeLegibility;
+  }
+
+  * {
+    @apply border-border outline-ring/50;
   }
 
   ::selection {
@@ -29,7 +132,7 @@
     @apply mx-auto w-full max-w-content px-5 sm:px-6 lg:px-8;
   }
 
-  /* Faux "grid paper" backdrop reminiscent of aviation charts */
+  /* Faux chart-table grid — aviation briefing atmosphere */
   .bg-grid {
     background-image:
       linear-gradient(to right, rgba(20, 102, 214, 0.05) 1px, transparent 1px),

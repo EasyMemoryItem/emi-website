@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { Mail } from 'lucide-react'
 import { useLanguage } from '../i18n/LanguageContext'
+import { Input } from '@/components/ui/input'
 import { Button, Container, Section } from './ui/primitives'
 
 export default function Newsletter() {
@@ -38,14 +39,14 @@ export default function Newsletter() {
               <label className="sr-only" htmlFor="nl-email">
                 {t.newsletter.placeholder}
               </label>
-              <input
+              <Input
                 id="nl-email"
                 type="email"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder={t.newsletter.placeholder}
-                className="w-full flex-1 rounded-full border border-line bg-white px-5 py-3 text-sm text-ink-900 outline-none transition-colors placeholder:text-muted-400 focus:border-brand-400 focus:ring-2 focus:ring-brand-100"
+                className="h-11 flex-1 rounded-full border-line bg-white px-5 text-sm text-ink-900 placeholder:text-muted-400 focus-visible:border-brand-400 focus-visible:ring-brand-100"
               />
               <Button type="submit" className="shrink-0">
                 {t.newsletter.button}

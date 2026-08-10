@@ -1,5 +1,5 @@
 import { Check, ListChecks, TrendingUp } from 'lucide-react'
-import { cx } from './primitives'
+import { cn } from '@/lib/utils'
 
 /**
  * Lightweight in-app screenshot mockup rendered purely in markup — no image asset.
@@ -8,7 +8,7 @@ import { cx } from './primitives'
 export function PhoneMockup({ className }: { className?: string }) {
   return (
     <div
-      className={cx(
+      className={cn(
         'relative mx-auto w-[270px] rounded-[2.5rem] border-[10px] border-ink-900 bg-ink-900 shadow-lift',
         className,
       )}
@@ -39,7 +39,7 @@ export function PhoneMockup({ className }: { className?: string }) {
               className="flex items-center gap-3 rounded-xl bg-white px-3 py-2.5 shadow-sm"
             >
               <span
-                className={cx(
+                className={cn(
                   'flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-white',
                   i < 2 ? 'bg-success' : 'bg-line',
                 )}

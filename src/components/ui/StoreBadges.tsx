@@ -1,5 +1,5 @@
 import { STORE_LINKS } from '../../i18n/content'
-import { cx } from './primitives'
+import { cn } from '@/lib/utils'
 
 // Self-contained store badges (no external images) so the build stays offline-safe.
 // TODO: swap for the official Apple / Google marketing badges if desired.
@@ -20,7 +20,7 @@ function Badge({
       href={href}
       target="_blank"
       rel="noreferrer"
-      className={cx(
+      className={cn(
         'inline-flex items-center gap-3 rounded-xl bg-ink-900 px-4 py-2.5 text-white',
         'transition-transform duration-200 hover:-translate-y-0.5 hover:bg-ink-800',
         'focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2',
@@ -39,7 +39,7 @@ function Badge({
 
 export function StoreBadges({ className }: { className?: string }) {
   return (
-    <div className={cx('flex flex-wrap items-center gap-3', className)}>
+    <div className={cn('flex flex-wrap items-center gap-3', className)}>
       <Badge
         href={STORE_LINKS.apple}
         top="Download on the"

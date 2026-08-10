@@ -1,11 +1,11 @@
-import { cx } from './primitives'
+import { cn } from '@/lib/utils'
 
 /** Recreated EMI mark: white paper-plane / check on a blue rounded tile. */
 export function LogoMark({ className }: { className?: string }) {
   return (
     <svg
       viewBox="0 0 64 64"
-      className={cx('h-9 w-9', className)}
+      className={cn('h-9 w-9', className)}
       role="img"
       aria-label="Easy Memory Item"
     >
@@ -26,7 +26,7 @@ export function Logo({ className }: { className?: string }) {
   return (
     <a
       href="#top"
-      className={cx('inline-flex items-center gap-2.5', className)}
+      className={cn('inline-flex items-center gap-2.5', className)}
       aria-label="Easy Memory Item — home"
     >
       <LogoMark />

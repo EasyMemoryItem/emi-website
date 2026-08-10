@@ -1,8 +1,11 @@
 import type { ReactNode } from 'react'
+import { Badge } from '@/components/ui/badge'
+import { Button as ShadcnButton, buttonVariants } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
 
-type ClassValue = string | false | null | undefined
-export function cx(...classes: ClassValue[]): string {
-  return classes.filter(Boolean).join(' ')
+/** @deprecated Prefer `cn` from `@/lib/utils`. Kept for gradual migration. */
+export function cx(...classes: Array<string | false | null | undefined>): string {
+  return cn(...classes)
 }
 
 export function Container({
@@ -12,7 +15,7 @@ export function Container({
   children: ReactNode
   className?: string
 }) {
-  return <div className={cx('container-page', className)}>{children}</div>
+  return <div className={cn('container-page', className)}>{children}</div>
 }
 
 export function Section({
@@ -25,7 +28,7 @@ export function Section({
   className?: string
 }) {
   return (
-    <section id={id} className={cx('py-20 sm:py-24 lg:py-28', className)}>
+    <section id={id} className={cn('py-20 sm:py-24 lg:py-28', className)}>
       {children}
     </section>
   )
@@ -33,9 +36,12 @@ export function Section({
 
 export function Eyebrow({ children }: { children: ReactNode }) {
   return (
-    <span className="inline-flex items-center rounded-full bg-brand-100 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-brand-700">
+    <Badge
+      variant="secondary"
+      className="h-auto rounded-full bg-brand-100 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-brand-700 hover:bg-brand-100"
+    >
       {children}
-    </span>
+    </Badge>
   )
 }
 
@@ -52,7 +58,7 @@ export function SectionHeading({
 }) {
   return (
     <div
-      className={cx(
+      className={cn(
         'max-w-2xl',
         align === 'center' ? 'mx-auto text-center' : 'text-left',
       )}
@@ -80,6 +86,7 @@ type ButtonProps = {
   'aria-label'?: string
 }
 
+/** Marketing-site Button wrapper over shadcn Button (pill CTAs). */
 export function Button({
   children,
   href,
@@ -91,26 +98,34 @@ export function Button({
   rel,
   ...rest
 }: ButtonProps) {
-  const base =
-    'inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2'
-  const variants = {
-    primary: 'bg-brand-600 text-white shadow-sm hover:bg-brand-700 hover:shadow-lift',
-    secondary:
-      'bg-white text-ink-900 ring-1 ring-line hover:ring-brand-400 hover:text-brand-700',
-    ghost: 'text-ink-800 hover:text-brand-700',
-  }
-  const cls = cx(base, variants[variant], className)
+  const mapped =
+    variant === 'primary'
+      ? 'default'
+      : variant === 'secondary'
+        ? 'outline'
+        : 'ghost'
 
   if (href) {
     return (
-      <a href={href} className={cls} target={target} rel={rel} {...rest}>
-        {children}
-      </a>
+      <ShadcnButton variant={mapped} className={className} asChild {...rest}>
+        <a href={href} target={target} rel={rel} onClick={onClick}>
+          {children}
+        </a>
+      </ShadcnButton>
     )
   }
+
   return (
-    <button type={type} onClick={onClick} className={cls} {...rest}>
+    <ShadcnButton
+      type={type}
+      variant={mapped}
+      className={className}
+      onClick={onClick}
+      {...rest}
+    >
       {children}
-    </button>
+    </ShadcnButton>
   )
 }
+
+export { buttonVariants }

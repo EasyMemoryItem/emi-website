@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-08-10T15:58:00.000Z",
+  "title": "Design System: Easy Memory Item",
+  "extensions": {
+    "colorMeta": {
+      "clearance-blue": {
+        "role": "primary",
+        "displayName": "Clearance Blue",
+        "canonical": "#1466D6",
+        "tonalRamp": ["#0A3A7A", "#0E4EA8", "#125BBD", "#1466D6", "#4C93EF", "#CEDDEE", "#EAF0FA", "#F0F5FC"]
+      },
+      "ink-navy-brand": {
+        "role": "primary",
+        "displayName": "Ink Navy Brand",
+        "canonical": "#0E4EA8",
+        "tonalRamp": ["#082A58", "#0A3A7A", "#0E4EA8", "#125BBD", "#1466D6", "#4C93EF", "#CEDDEE", "#EAF0FA"]
+      },
+      "briefing-mist": {
+        "role": "secondary",
+        "displayName": "Briefing Mist",
+        "canonical": "#EAF0FA",
+        "tonalRamp": ["#4C93EF", "#8BB4F0", "#B4CEF3", "#CEDDEE", "#DCE7F5", "#EAF0FA", "#F0F5FC", "#F7F9FB"]
+      },
+      "surface-page": {
+        "role": "neutral",
+        "displayName": "Surface Page",
+        "canonical": "#F7F9FB",
+        "tonalRamp": ["#131A21", "#5A6672", "#8A97A4", "#DDE2E8", "#ECEFF3", "#EFF3F7", "#F7F9FB", "#FFFFFF"]
+      },
+      "ink-900": {
+        "role": "neutral",
+        "displayName": "Ink 900",
+        "canonical": "#131A21",
+        "tonalRamp": ["#0B1014", "#131A21", "#1B242C", "#232E38", "#5A6672", "#8A97A4", "#DDE2E8", "#F7F9FB"]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Line",
+        "canonical": "#DDE2E8",
+        "tonalRamp": ["#5A6672", "#8A97A4", "#B8C2CC", "#DDE2E8", "#E8ECF1", "#EFF3F7", "#F7F9FB", "#FFFFFF"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero headlines only." },
+      "headline": { "displayName": "Headline", "purpose": "Section titles." },
+      "title": { "displayName": "Title", "purpose": "Card and feature titles." },
+      "body": { "displayName": "Body", "purpose": "Supporting paragraphs and product explanation." },
+      "label": { "displayName": "Label", "purpose": "Eyebrows, badges, and micro labels." }
+    },
+    "shadows": [
+      {
+        "name": "card",
+        "value": "0 1px 3px rgba(19,26,33,0.06), 0 8px 24px rgba(19,26,33,0.06)",
+        "purpose": "Resting content cards and panels."
+      },
+      {
+        "name": "lift",
+        "value": "0 12px 40px rgba(14,78,168,0.14)",
+        "purpose": "Hover emphasis on cards and primary actions; phone mockup presence."
+      }
+    ],
+    "motion": [
+      {
+        "name": "fade-up",
+        "value": "fade-up 0.6s ease-out both",
+        "purpose": "Section reveal on scroll via Reveal helper."
+      },
+      {
+        "name": "ease-standard",
+        "value": "200ms ease",
+        "purpose": "Default state transitions on buttons, cards, and header chrome."
+      }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Pill Clearance Blue CTA for downloads and primary actions.",
+      "html": "<button class=\"ds-btn-primary\">Get the app</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; height: 2.5rem; padding: 0 1.25rem; border: none; border-radius: 9999px; background: #1466D6; color: #fff; font-family: Inter, system-ui, sans-serif; font-size: 0.875rem; font-weight: 600; box-shadow: 0 1px 2px rgba(19,26,33,0.06); cursor: pointer; transition: background 0.2s, box-shadow 0.2s; } .ds-btn-primary:hover { background: #125bbd; box-shadow: 0 12px 40px rgba(14,78,168,0.14); } .ds-btn-primary:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(76,147,239,0.45); }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary pill action with line border.",
+      "html": "<button class=\"ds-btn-outline\">Learn more</button>",
+      "css": ".ds-btn-outline { display: inline-flex; align-items: center; justify-content: center; height: 2.5rem; padding: 0 1.25rem; border: 1px solid #DDE2E8; border-radius: 9999px; background: #fff; color: #131A21; font-family: Inter, system-ui, sans-serif; font-size: 0.875rem; font-weight: 600; cursor: pointer; transition: border-color 0.2s, color 0.2s; } .ds-btn-outline:hover { border-color: #4C93EF; color: #125bbd; } .ds-btn-outline:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(76,147,239,0.45); }"
+    },
+    {
+      "name": "Eyebrow Badge",
+      "kind": "chip",
+      "refersTo": "badge-eyebrow",
+      "description": "Uppercase section eyebrow on Briefing Mist.",
+      "html": "<span class=\"ds-badge-eyebrow\">Pilot training for memory items</span>",
+      "css": ".ds-badge-eyebrow { display: inline-flex; align-items: center; border-radius: 9999px; background: #EAF0FA; color: #125bbd; padding: 0.25rem 0.75rem; font-family: Inter, system-ui, sans-serif; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; }"
+    },
+    {
+      "name": "Feature Card",
+      "kind": "card",
+      "refersTo": "card-feature",
+      "description": "Soft white feature card with icon well and hover lift.",
+      "html": "<div class=\"ds-card\"><div class=\"ds-card-icon\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M8 2v4\"/><path d=\"M16 2v4\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M3 10h18\"/></svg></div><h3 class=\"ds-card-title\">Continuous training</h3><p class=\"ds-card-body\">Scheduled exercises keep your knowledge fresh in under 20 minutes a month.</p></div>",
+      "css": ".ds-card { background: #fff; border: 1px solid #DDE2E8; border-radius: 1rem; padding: 1.5rem; box-shadow: 0 1px 3px rgba(19,26,33,0.06), 0 8px 24px rgba(19,26,33,0.06); font-family: Inter, system-ui, sans-serif; transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s; } .ds-card:hover { transform: translateY(-4px); border-color: #CEDDEE; box-shadow: 0 12px 40px rgba(14,78,168,0.14); } .ds-card-icon { display: inline-flex; width: 3rem; height: 3rem; align-items: center; justify-content: center; border-radius: 0.75rem; background: #F0F5FC; color: #1466D6; } .ds-card:hover .ds-card-icon { background: #1466D6; color: #fff; } .ds-card-title { margin: 1.25rem 0 0; font-size: 1.125rem; font-weight: 700; color: #131A21; } .ds-card-body { margin: 0.5rem 0 0; font-size: 0.9375rem; line-height: 1.625; color: #5A6672; }"
+    },
+    {
+      "name": "Pill Input",
+      "kind": "input",
+      "refersTo": "input-pill",
+      "description": "Newsletter email field with pill geometry.",
+      "html": "<input class=\"ds-input\" type=\"email\" placeholder=\"Your email address\" />",
+      "css": ".ds-input { width: 100%; height: 2.75rem; border: 1px solid #DDE2E8; border-radius: 9999px; background: #fff; padding: 0 1.25rem; font-family: Inter, system-ui, sans-serif; font-size: 0.875rem; color: #131A21; outline: none; transition: border-color 0.2s, box-shadow 0.2s; } .ds-input::placeholder { color: #8A97A4; } .ds-input:focus-visible { border-color: #4C93EF; box-shadow: 0 0 0 3px rgba(234,240,250,1); }"
+    },
+    {
+      "name": "Header Nav Link",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Desktop sticky-header navigation link.",
+      "html": "<a class=\"ds-nav-link\" href=\"#features\">Features</a>",
+      "css": ".ds-nav-link { font-family: Inter, system-ui, sans-serif; font-size: 0.875rem; font-weight: 500; color: #1B242C; text-decoration: none; transition: color 0.2s; } .ds-nav-link:hover { color: #125bbd; } .ds-nav-link:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(76,147,239,0.45); border-radius: 0.25rem; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Briefing Room",
+    "overview": "Easy Memory Item’s marketing surface should feel like a professional aviation briefing environment: calm, precise, trustworthy, and quietly technical. The system is built on shadcn/ui (Radix Nova) primitives themed with EMI’s Clearance Blue identity — not generic SaaS chrome and not theatrical cockpit UI.\n\nDensity stays open and scannable. Surfaces are soft and layered rather than glassmorphic or high-drama. Motion is purposeful (fade-up reveals, light card lift) and never decorative noise. Inter carries the whole hierarchy so the voice stays operational rather than editorial.",
+    "keyCharacteristics": [
+      "Briefing-room calm: cool paper pages, clear blue actions, restrained chrome",
+      "Softly rounded and confident: pill CTAs, gentle cards, chart-grid atmosphere",
+      "Soft layered depth: flat page, card shadow at rest, lift on hover/emphasis",
+      "shadcn primitives as the component API (Button, Card, Input, Badge, Sheet)",
+      "Bilingual DE/EN UI treated as first-class, not a style afterthought"
+    ],
+    "rules": [
+      { "name": "The One Clearance Rule", "body": "Clearance Blue is the only action accent. Do not introduce competing brand hues on marketing surfaces.", "section": "colors" },
+      { "name": "The No Airline Paint Rule", "body": "Do not use named airline colors or logo treatments as brand decoration — partnerships are product evidence, not palette.", "section": "colors" },
+      { "name": "The Single Family Rule", "body": "Inter is the only typeface. Do not add a display serif or secondary marketing font.", "section": "typography" },
+      { "name": "The Flat-By-Default Rule", "body": "Surfaces are flat at rest on the page. Shadows appear for content cards or as a response to state (hover, emphasis) — never as ambient decoration under every block.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do build new UI from shadcn primitives themed with EMI CSS variables.",
+      "Do keep Clearance Blue rare and purposeful — actions, accents, key emphasis.",
+      "Do preserve pill CTAs and soft card hover lift as the interaction signature.",
+      "Do keep Inter and the bilingual DE/EN chrome consistent across sections."
+    ],
+    "donts": [
+      "Don't introduce a second accent color family (purple gradients, terracotta, neon).",
+      "Don't invent airline logos, named carrier paint, or fabricated testimonials as visual proof.",
+      "Don't replace Inter with Geist or other Nova-default fonts — Inter is the EMI commitment.",
+      "Don't add heavy multi-layer shadows, glow stacks, or glassmorphism as default chrome.",
+      "Don't create a parallel custom button/input system beside shadcn."
+    ]
+  }
+}
